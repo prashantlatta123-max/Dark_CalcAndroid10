@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_black"
+    android:paddingHorizontal="12dp"
+    android:paddingBottom="20dp"
+    android:paddingTop="16dp">
+
+    <!-- Optional subtle expression preview above main number -->
+    <TextView
+        android:id="@+id/tvExpression"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:maxLines="1"
+        android:paddingHorizontal="18dp"
+        android:text=""
+        android:textColor="#8E8E93"
+        android:textSize="22sp"
+        app:layout_constraintBottom_toTopOf="@id/tvDisplay"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Main Result Display (Swipe left/right to backspace like iOS Calculator) -->
+    <TextView
+        android:id="@+id/tvDisplay"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:autoSizeMaxTextSize="84sp"
+        android:autoSizeMinTextSize="36sp"
+        android:autoSizeStepGranularity="2sp"
+        android:autoSizeTextType="uniform"
+        android:fontFamily="sans-serif-light"
+        android:gravity="end|bottom"
+        android:maxLines="1"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="12dp"
+        android:text="0"
+        android:textColor="@color/text_white"
+        android:textSize="84sp"
+        app:layout_constraintBottom_toTopOf="@id/gridButtons"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- 5x4 Keypad Grid -->
+    <GridLayout
+        android:id="@+id/gridButtons"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:columnCount="4"
+        android:rowCount="5"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintDimensionRatio="4:5"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Row 1 -->
+        <TextView
+            android:id="@+id/btnClear"
+            style="@style/CalcButtonFunc"
+            android:text="AC" />
+
+        <TextView
+            android:id="@+id/btnPlusMinus"
+            style="@style/CalcButtonFunc"
+            android:text="+/-" />
+
+        <TextView
+            android:id="@+id/btnPercent"
+            style="@style/CalcButtonFunc"
+            android:text="%" />
+
+        <TextView
+            android:id="@+id/btnDivide"
+            style="@style/CalcButtonOperator"
+            android:text="÷" />
+
+        <!-- Row 2 -->
+        <TextView
+            android:id="@+id/btn7"
+            style="@style/CalcButtonNumber"
+            android:text="7" />
+
+        <TextView
+            android:id="@+id/btn8"
+            style="@style/CalcButtonNumber"
+            android:text="8" />
+
+        <TextView
+            android:id="@+id/btn9"
+            style="@style/CalcButtonNumber"
+            android:text="9" />
+
+        <TextView
+            android:id="@+id/btnMultiply"
+            style="@style/CalcButtonOperator"
+            android:text="×" />
+
+        <!-- Row 3 -->
+        <TextView
+            android:id="@+id/btn4"
+            style="@style/CalcButtonNumber"
+            android:text="4" />
+
+        <TextView
+            android:id="@+id/btn5"
+            style="@style/CalcButtonNumber"
+            android:text="5" />
+
+        <TextView
+            android:id="@+id/btn6"
+            style="@style/CalcButtonNumber"
+            android:text="6" />
+
+        <TextView
+            android:id="@+id/btnMinus"
+            style="@style/CalcButtonOperator"
+            android:text="-" />
+
+        <!-- Row 4 -->
+        <TextView
+            android:id="@+id/btn1"
+            style="@style/CalcButtonNumber"
+            android:text="1" />
+
+        <TextView
+            android:id="@+id/btn2"
+            style="@style/CalcButtonNumber"
+            android:text="2" />
+
+        <TextView
+            android:id="@+id/btn3"
+            style="@style/CalcButtonNumber"
+            android:text="3" />
+
+        <TextView
+            android:id="@+id/btnPlus"
+            style="@style/CalcButtonOperator"
+            android:text="+" />
+
+        <!-- Row 5: Wide Pill '0' spanning 2 columns + '.' + '=' -->
+        <TextView
+            android:id="@+id/btn0"
+            style="@style/CalcButtonNumber"
+            android:layout_columnSpan="2"
+            android:layout_columnWeight="2"
+            android:gravity="center_vertical|start"
+            android:paddingStart="34dp"
+            android:text="0" />
+
+        <TextView
+            android:id="@+id/btnDot"
+            style="@style/CalcButtonNumber"
+            android:text="." />
+
+        <TextView
+            android:id="@+id/btnEquals"
+            style="@style/CalcButtonOperator"
+            android:text="=" />
+
+    </GridLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

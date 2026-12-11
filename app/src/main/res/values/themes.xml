@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.DarkCalc" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/bg_black</item>
+        <item name="android:statusBarColor">@color/bg_black</item>
+        <item name="android:navigationBarColor">@color/bg_black</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="CalcButtonBase">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_columnWeight">1</item>
+        <item name="android:layout_rowWeight">1</item>
+        <item name="android:layout_margin">7dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:soundEffectsEnabled">false</item>
+    </style>
+
+    <style name="CalcButtonNumber" parent="CalcButtonBase">
+        <item name="android:background">@drawable/bg_btn_number</item>
+        <item name="android:textColor">@color/text_white</item>
+    </style>
+
+    <style name="CalcButtonFunc" parent="CalcButtonBase">
+        <item name="android:background">@drawable/bg_btn_func</item>
+        <item name="android:textColor">@color/text_black</item>
+        <item name="android:textSize">28sp</item>
+    </style>
+
+    <style name="CalcButtonOperator" parent="CalcButtonBase">
+        <item name="android:background">@drawable/bg_btn_operator</item>
+        <item name="android:textColor">@color/text_white</item>
+        <item name="android:textSize">34sp</item>
+    </style>
+</resources>
